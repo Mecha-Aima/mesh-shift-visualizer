@@ -20,7 +20,7 @@ function ComplexityPanel({ p, q }) {
 
   const data = [
     { name: 'Mesh Steps', steps: mesh, fill: 'var(--accent)' },
-    { name: 'Ring Steps', steps: ring, fill: 'var(--surface-2)' },
+    { name: 'Ring Steps', steps: ring, fill: '#444444' },
   ];
 
   return (

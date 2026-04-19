@@ -127,57 +127,56 @@
 }
 
 .mesh-wrap {
+  --mesh-cell-size: 64px;
   background: var(--surface);
   border: 1px solid var(--border);
   padding: 16px;
-}
-
-.panel-title {
-  margin: 0 0 12px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--muted);
-}
-
-.row-arrows {
-  display: grid;
-  grid-template-rows: repeat(auto-fill, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.row-arrows span,
-.col-arrows span {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.mesh-body {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 8px;
-}
-
-.col-arrows {
-  display: grid;
-  align-content: stretch;
-  gap: 8px;
-  min-width: 32px;
+  overflow-x: auto;
 }
 
 .mesh-grid {
   display: grid;
   gap: 8px;
+  width: max-content;
+}
+
+.mesh-stage {
+  display: grid;
+  gap: 10px;
+  width: max-content;
+}
+
+.mesh-col-arrows {
+  display: grid;
+  gap: 8px;
+  width: max-content;
+}
+
+.mesh-col-arrow {
+  display: grid;
+  place-items: center;
+}
+
+.mesh-rows {
+  display: grid;
+  gap: 8px;
+  width: max-content;
+}
+
+.mesh-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .mesh-cell {
-  aspect-ratio: 1 / 1;
   border: 1px solid var(--border);
   background: var(--cell-bg);
-  padding: 8px;
+  width: var(--mesh-cell-size);
+  height: var(--mesh-cell-size);
+  padding: 6px;
   display: grid;
   grid-template-rows: auto 1fr;
-  min-height: 56px;
   transition: background-color 500ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -192,8 +191,53 @@
 
 .node-data {
   place-self: center;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
+}
+
+.shift-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 56px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted-solid);
+}
+
+.shift-indicator-down {
+  flex-direction: column;
+  width: var(--mesh-cell-size);
+  min-width: var(--mesh-cell-size);
+  padding: 6px 0;
+  border-radius: 12px;
+}
+
+.shift-icon {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  flex: none;
+}
+
+.shift-count {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.panel-title {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .complexity-panel {
@@ -239,6 +283,7 @@
   }
 
   .mesh-cell {
-    min-height: 44px;
+    width: var(--mesh-cell-size);
+    height: var(--mesh-cell-size);
   }
 }
