@@ -3,11 +3,16 @@
 :root {
   --bg: #111110;
   --surface: #1a1a19;
+  --surface-2: #222220;
   --cell-bg: #141413;
   --text: #f0f0ed;
   --muted: rgba(240, 240, 237, 0.62);
+  --muted-solid: #9e9e9a;
   --border: #2e2e2a;
   --accent: #0d7377;
+  --accent-soft: rgba(13, 115, 119, 0.3);
+  --error: #d65a5a;
+  --error-soft: #ef9b9b;
 }
 
 * {
